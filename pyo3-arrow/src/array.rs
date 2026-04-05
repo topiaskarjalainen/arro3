@@ -284,6 +284,14 @@ impl PyArray {
                     .collect::<Vec<_>>();
                 Arc::new(StringViewArray::from(slices))
             }
+            DataType::Date32 => {
+                let values: Vec<Option<i32>> = obj.extract()?;
+                Arc::new(PrimitiveArray::<arrow_array::types::Date32Type>::from(values))
+            }
+            DataType::Date64 => {
+                let values: Vec<Option<i64>> = obj.extract()?;
+                Arc::new(PrimitiveArray::<arrow_array::types::Date64Type>::from(values))
+            }
             dt => {
                 return Err(PyNotImplementedError::new_err(format!(
                     "Array constructor for {dt} not yet implemented."
